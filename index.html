@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f4efe4">
+<title>Libro de caja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Sistema visual «Libro de caja» =====
+   Concepto: la portada de un diario dolarizado que se lee cada mañana. Titulares en serif editorial
+   (Newsreader), cifras y lectura en sans de pantalla (Inter, números tabulares).
+   Paleta:
+   · Papel bond     — fondo cálido de libro contable.          · Tinta de imprenta — texto.
+   · Verde billete  — el dólar: saldo a favor, ahorro.          · Ocre Pichincha — aviso (tierra del volcán).
+   · Lacre          — el sello rojo de lo vencido: alertas.     · Azul tinta — gastos fijos, información.
+   · Coral cumbia   — entretenimiento.                          · Verde páramo — deporte.               */
+:root{color-scheme:light;
+  --papel:#f4efe4;--hoja:#fbf8f2;--linea:#e2dacb;--linea2:#cfc4af;--tinta:#1d1a16;--tinta2:#4f4940;--tenue:#8a8174;
+  --billete:#2f6b4f;--billete-l:#dcebe2;--ocre:#b7801f;--ocre-l:#f5e7c8;--lacre:#a8342a;--lacre-l:#f4dcd7;--azul:#2b4c7e;--azul-l:#dde5f1;
+  --f-fijos:#2b4c7e;--f-entre:#d0694a;--f-deporte:#4f8a5b;--f-deuda:#b7801f;--f-ahorro:#2f6b4f;
+  --globo:#1d1a16;--globo-t:#fbf8f2}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+  --papel:#16140f;--hoja:#1f1c16;--linea:#332e25;--linea2:#4a4336;--tinta:#f1ebdf;--tinta2:#cfc6b6;--tenue:#958b7b;
+  --billete:#5fae86;--billete-l:#1d3428;--ocre:#e0a640;--ocre-l:#3a2e15;--lacre:#e2695c;--lacre-l:#3d1d19;--azul:#7ea2d9;--azul-l:#1d2738;
+  --f-fijos:#7ea2d9;--f-entre:#e88a6c;--f-deporte:#79b685;--f-deuda:#e0a640;--f-ahorro:#5fae86;
+  --globo:#f1ebdf;--globo-t:#16140f}}
+/* Estándar tipográfico de la casa (cuerpo 20 en desktop y móvil) */
+:root{--t-h1:48px;--lh-h1:1.1;--t-h2:36px;--t-h3:27px;--t-lead:24px;--lh-lead:1.4;--t-base:20px;--t-epi:16px}
+@media (max-width:767px){:root{--t-h1:40px;--lh-h1:1.15;--t-h2:30px;--t-h3:25px;--t-lead:23px;--lh-lead:1.5;--t-epi:15px}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:var(--t-base);line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.serif{font-family:Newsreader,Georgia,"Times New Roman",serif}
+main{max-width:1120px;margin:0 auto;padding:28px 24px 80px}
+@media (max-width:767px){main{padding:18px 16px 60px}}
+/* Cabecera tipo cabezote */
+.cabezote{border-bottom:3px double var(--tinta);padding-bottom:14px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.kicker{font-size:var(--t-epi);line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta2);font-weight:600}
+h1{font-family:Newsreader,Georgia,serif;font-size:var(--t-h1);line-height:var(--lh-h1);font-weight:700;letter-spacing:-.015em;margin:2px 0 0}
+.fechario{font-size:var(--t-epi);line-height:1.4;color:var(--tinta2);text-align:right}
+.fechario b{color:var(--tinta);font-weight:600}
+nav{display:flex;gap:4px;flex-wrap:wrap;position:sticky;top:0;z-index:5;background:var(--papel);padding:10px 0;border-bottom:1px solid var(--linea);margin-bottom:28px}
+nav button{font:inherit;font-size:var(--t-base);line-height:1.6;border:0;background:none;color:var(--tinta2);padding:6px 14px;border-radius:8px;cursor:pointer;font-weight:500}
+nav button:hover{background:var(--hoja);color:var(--tinta)}
+nav button[aria-selected=true]{background:var(--tinta);color:var(--papel)}
+section{display:none}section.activa{display:block;animation:entra .25s ease}
+@keyframes entra{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* Titulares */
+.veredicto{display:grid;grid-template-columns:8px 1fr;gap:20px;margin:0 0 30px}
+.veredicto .franja{border-radius:4px;background:var(--billete)}
+.veredicto.ambar .franja{background:var(--ocre)}.veredicto.rojo .franja{background:var(--lacre)}
+.veredicto h2{font-family:Newsreader,Georgia,serif;font-size:var(--t-h2);line-height:1.2;font-weight:600;margin:4px 0 8px;letter-spacing:-.01em}
+.lead{font-size:var(--t-lead);line-height:var(--lh-lead);color:var(--tinta2);margin:0}
+h3,.h3{font-family:Newsreader,Georgia,serif;font-size:var(--t-h3);line-height:1.3;font-weight:600;margin:40px 0 14px;display:flex;align-items:center;gap:10px}
+/* Fichas */
+.fichas{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.ficha{background:var(--hoja);border:1px solid var(--linea);border-radius:14px;padding:18px 20px;position:relative}
+.ficha .eti{font-size:var(--t-epi);line-height:1.4;color:var(--tinta2);font-weight:500;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.ficha .val{font-size:var(--t-h2);line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:10px 0 6px;white-space:nowrap}
+.ficha .val.bien{color:var(--billete)}.ficha .val.mal{color:var(--lacre)}.ficha .val.ojo{color:var(--ocre)}
+.ficha .pie{font-size:var(--t-epi);line-height:1.4;color:var(--tenue)}
+/* Botón ? y globo */
+.q{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--linea2);background:var(--papel);color:var(--tinta2);font:600 15px/1 Inter,sans-serif;cursor:pointer;display:inline-grid;place-items:center}
+.q:hover,.q[aria-expanded=true]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+#globo{position:absolute;z-index:20;max-width:360px;background:var(--globo);color:var(--globo-t);padding:14px 16px;border-radius:12px;font-size:var(--t-epi);line-height:1.5;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+#globo b{display:block;font-size:var(--t-base);margin-bottom:4px}
+/* Alertas */
+.alertas{display:grid;gap:10px}
+.alerta{display:grid;grid-template-columns:auto 1fr;gap:14px;background:var(--hoja);border:1px solid var(--linea);border-radius:12px;padding:14px 18px}
+.sello{font-size:var(--t-epi);line-height:1.4;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 10px;border-radius:6px;height:fit-content;white-space:nowrap}
+.rojo .sello{background:var(--lacre-l);color:var(--lacre)}.ambar .sello{background:var(--ocre-l);color:var(--ocre)}.info .sello{background:var(--azul-l);color:var(--azul)}.hacer .sello{background:var(--billete-l);color:var(--billete)}
+.alerta b{display:block;font-weight:600}.alerta span{color:var(--tinta2)}
+/* Presupuesto */
+.pres{display:grid;gap:4px}
+.renglon{display:grid;grid-template-columns:200px 1fr 260px;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linea)}
+.renglon .nom{font-weight:600}.renglon .nom small{display:block;font-weight:400;font-size:var(--t-epi);color:var(--tenue)}
+.renglon .cif{text-align:right;font-size:var(--t-epi);line-height:1.4;color:var(--tinta2)}
+.renglon .cif b{display:block;font-size:var(--t-base);color:var(--tinta)}
+.barra{height:14px;background:var(--linea);border-radius:99px;position:relative}
+.barra i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.barra .exceso{position:absolute;top:0;bottom:0;border-radius:0 99px 99px 0;background:repeating-linear-gradient(45deg,var(--lacre) 0 5px,transparent 5px 9px)}
+.barra em{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--tinta)}
+.barra em::after{content:"hoy";position:absolute;top:-22px;left:-10px;font:600 13px/1 Inter,sans-serif;color:var(--tinta2);font-style:normal}
+@media (max-width:767px){.renglon{grid-template-columns:1fr;gap:8px}.renglon .cif{text-align:left}}
+/* Tablas */
+.tabla{overflow-x:auto;background:var(--hoja);border:1px solid var(--linea);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:var(--t-epi);line-height:1.4}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--linea)}
+tr:last-child td{border-bottom:0}
+th{color:var(--tenue);font-weight:600;font-size:var(--t-epi);text-transform:uppercase;letter-spacing:.06em}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.mas{color:var(--billete);font-weight:600}
+tr.hecho td{color:var(--tenue)}tr.proximo td{background:var(--ocre-l);font-weight:600}
+.chip{display:inline-block;padding:1px 9px;border-radius:99px;font-size:var(--t-epi);background:var(--linea);color:var(--tinta2)}
+.nota{font-size:var(--t-epi);line-height:1.4;color:var(--tenue);margin:10px 2px 0}
+/* Ruta */
+.escalera{display:grid;gap:0;position:relative}
+.peldano{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:0 0 26px;position:relative}
+.peldano::before{content:"";position:absolute;left:27px;top:48px;bottom:0;width:2px;background:var(--linea2)}
+.peldano:last-child::before{display:none}
+.peldano .n{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:Newsreader,serif;font-size:var(--t-h3);font-weight:700;background:var(--hoja);border:2px solid var(--linea2);color:var(--tinta2)}
+.peldano.actual .n{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.peldano b{font-family:Newsreader,serif;font-size:var(--t-h3);line-height:1.3;font-weight:600;display:block;margin-top:8px}
+.peldano span{color:var(--tinta2)}
+.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px}
+.sim label{font-size:var(--t-epi);color:var(--tinta2);display:grid;gap:6px}
+.sim input{font:inherit;font-size:var(--t-base);padding:10px 12px;border:1px solid var(--linea2);border-radius:10px;background:var(--papel);color:var(--tinta)}
+/* Historial */
+.grafico{background:var(--hoja);border:1px solid var(--linea);border-radius:14px;padding:22px 20px 14px}
+.cols{display:flex;gap:14px;align-items:flex-end;height:240px;border-bottom:1px solid var(--linea2)}
+.col{flex:1;min-width:26px;height:100%;display:flex;flex-direction:column-reverse;cursor:default}
+.col i{display:block}.col i:last-child{border-radius:6px 6px 0 0}
+.etis{display:flex;gap:14px;margin-top:8px}.etis span{flex:1;min-width:26px;text-align:center;font-size:var(--t-epi);color:var(--tinta2)}
+.leyenda{display:flex;gap:18px;flex-wrap:wrap;font-size:var(--t-epi);color:var(--tinta2);margin:0 0 16px}
+.leyenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* Candado */
+#candado{max-width:420px;margin:14vh auto;padding:24px}
+#candado h1{margin-bottom:8px}
+#candado p,#candado label,#candado input,#candado button{font-size:var(--t-base);line-height:1.6}
+#candado input[type=password],#candado button{font-family:inherit;width:100%;padding:12px 14px;border-radius:10px;margin-top:12px}
+#candado input[type=password]{border:1px solid var(--linea2);background:var(--hoja);color:var(--tinta)}
+#candado button{border:0;background:var(--tinta);color:var(--papel);cursor:pointer;font-weight:600}
+#candado label{display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--tinta2)}
+.error{color:var(--lacre);min-height:1.6em}
+footer{border-top:1px solid var(--linea);margin-top:56px;padding-top:16px;font-size:var(--t-epi);line-height:1.5;color:var(--tenue)}
+</style>
+</head>
+<body>
+<div id="candado" hidden>
+  <div class="kicker">Libro de caja</div>
+  <h1>Acceso privado</h1>
+  <p class="lead" style="font-size:var(--t-base)">Los datos están cifrados. Escribe la contraseña: se descifran solo en este navegador.</p>
+  <form><input type="password" autocomplete="current-password" placeholder="Contraseña" aria-label="Contraseña" required>
+  <label><input type="checkbox" id="recordar"> Recordar en este dispositivo</label>
+  <button>Abrir</button><p class="error"></p></form>
+</div>
+<main id="app" hidden>
+  <header class="cabezote">
+    <div><div class="kicker">Libro de caja · edición personal</div><h1 id="titular"></h1></div>
+    <div class="fechario" id="fechario"></div>
+  </header>
+  <nav role="tablist">
+    <button data-s="hoy" aria-selected="true">Hoy</button><button data-s="mes">El mes</button>
+    <button data-s="deudas">Deudas</button><button data-s="ruta">Ruta</button><button data-s="historial">Historial</button>
+  </nav>
+  <section id="hoy" class="activa"></section>
+  <section id="mes"></section>
+  <section id="deudas"></section>
+  <section id="ruta"></section>
+  <section id="historial"></section>
+  <footer>Datos tomados de la hoja de cálculo. Se actualiza solo cada 3 días a las 7:00; recarga para ver lo último. Cifras orientativas: no reemplazan a un asesor regulado. <a href="#" id="olvidar" style="color:inherit">Olvidar la contraseña en este dispositivo</a></footer>
+</main>
+<div id="globo" role="tooltip" hidden></div>
+<script>
+const fmt=n=>n==null?'—':new Intl.NumberFormat('es-EC',{style:'currency',currency:'USD'}).format(n);
+const fd=(s,o)=>{if(!s)return '—';const d=new Date(s.length===7?s+'-01T12:00':s+'T12:00');return d.toLocaleDateString('es-EC',o||{day:'numeric',month:'short',year:'numeric'}).replace('.','')};
+const pct=x=>Math.round(x*100)+' %';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const COL={'Gastos Fijos':'var(--f-fijos)','Entretenimiento':'var(--f-entre)','Deporte':'var(--f-deporte)','Deuda':'var(--f-deuda)','Ahorro':'var(--f-ahorro)'};
+const GLOS={
+  cuenta:['Cuenta Pichincha','Lo que hay hoy en la cuenta según la hoja: saldo con que empezó el periodo + entradas − salidas. Debe coincidir con la app del banco.'],
+  dias:['Días para el sueldo','Días hasta el próximo día 20. Si el 20 cae en fin de semana o feriado, el sueldo puede llegar antes.'],
+  pordia:['Gasto disponible por día','Cuenta ÷ días para el sueldo. Es el máximo diario en débito o transferencias para no quedarte en cero antes del sueldo.'],
+  tarjetas:['Tarjetas del ciclo','Consumos con tarjeta desde el último corte (Diners ~17, Titanium ~20). Pagas a mes vencido: esto se paga con el PRÓXIMO sueldo, así que ese sueldo ya llega comprometido.'],
+  alertas:['Alertas','Reglas fijas sobre tu hoja. Lacre = actuar ya; ocre = vigilar; azul = aviso. No hay inteligencia artificial: cada alerta dice de qué cálculo sale.'],
+  hacer:['Qué hacer','Recomendaciones con su cálculo. Son sugerencias: tú decides.'],
+  programados:['Cobros programados','Gastos fijos que anotaste en celeste con «(programado)» y todavía no se cobran.'],
+  ultimos:['Últimos movimientos','Lo más reciente de la hoja, sin los programados.'],
+  ingreso:['Ingresos del periodo','Sueldo y otras entradas a la cuenta. No cuenta el saldo del mes anterior ni el dinero de otros que solo pasó por tu cuenta.'],
+  consumo:['Consumo real','Gastos Fijos + Entretenimiento + Deporte, en cuenta y tarjetas. No incluye pagos de tarjeta (son traspasos) ni cuotas de deuda.'],
+  deuda:['Pagado a deudas','Cuotas a personas (flujo «Deuda»). Los pagos de tarjeta no entran: sus consumos ya están en la hoja.'],
+  ahorro:['Ahorro real','Solo dinero que se queda guardado (flujo «Ahorro»).'],
+  pres:['Presupuesto vs. gastado','Base de $1.200 repartida en porcentajes. La barra es lo gastado; la raya «hoy» marca cuánto va del periodo. Si la barra pasa la raya, gastas más rápido que el mes; lo rayado en lacre es lo que te pasaste.'],
+  saldo_tit:['Saldo Titanium','El último saldo de estado de cuenta anotado en PLAN TITANIUM (columna G); si no hay, el estimado del plan.'],
+  pagos:['Pagos que faltan','Cuotas del plan sin pago anotado en la columna F de PLAN TITANIUM.'],
+  tasa:['Tasa','Lo que cobra la tarjeta por la deuda: 16,77 % efectiva anual, ≈ 1,30 % al mes sobre el saldo.'],
+  plan:['Plan de pagos','El calendario de la pestaña PLAN TITANIUM. En ocre, el próximo pago; en gris, los ya pagados.'],
+  ruta:['Ruta','Los pasos para pasar de deber a invertir, en orden. Uno a la vez.'],
+  sim:['Simulador','Cuánto juntarías aportando cada mes con un rendimiento supuesto. No incluye impuestos ni inflación y el rendimiento no está garantizado.'],
+  hist:['Salidas por flujo','Cada columna es una pestaña (de sueldo a sueldo). Pasa el mouse para ver cada parte.'],
+  histt:['Resumen por mes','Ingresos, consumo real, cuotas de deuda y ahorro de cada pestaña.']
+};
+const q=k=>`<button class="q" data-g="${k}" aria-label="¿Qué es?" aria-expanded="false">?</button>`;
+const globo=document.getElementById('globo');let abierto=null;
+document.addEventListener('click',e=>{const b=e.target.closest('.q');
+  if(!b){globo.hidden=true;if(abierto)abierto.setAttribute('aria-expanded','false');abierto=null;return;}
+  e.preventDefault();if(abierto===b){globo.hidden=true;b.setAttribute('aria-expanded','false');abierto=null;return;}
+  if(abierto)abierto.setAttribute('aria-expanded','false');
+  const [t,x]=GLOS[b.dataset.g];globo.innerHTML=`<b>${t}</b>${x}`;globo.hidden=false;
+  const r=b.getBoundingClientRect(),w=Math.min(360,innerWidth-24);globo.style.maxWidth=w+'px';
+  globo.style.left=Math.max(12,Math.min(r.left+scrollX-w/2+13,innerWidth-w-12))+'px';globo.style.top=(r.bottom+scrollY+10)+'px';
+  b.setAttribute('aria-expanded','true');abierto=b;});
+
+function iniciar(D){
+  document.getElementById('app').hidden=false;
+  document.getElementById('titular').textContent=D.persona||'Finanzas';
+  document.getElementById('fechario').innerHTML=`<b>${fd(D.hoy,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</b><br>Actualizado ${esc(D.actualizado)} · último movimiento ${fd(D.ultimo_mov)}`;
+  const tab=document.querySelectorAll('nav button');
+  tab.forEach(b=>b.onclick=()=>{tab.forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('activa',s.id===b.dataset.s));globo.hidden=true;scrollTo({top:0});});
+
+  /* ---------- HOY ---------- */
+  const cuenta=D.cajas['Cuenta Pichincha']??0, tarj=(D.cajas['Diners']||0)+(D.cajas['Titanium']||0);
+  const rojas=D.alertas.filter(a=>a.nivel==='rojo').length;
+  const tono=D.por_dia<10||rojas>=3?'rojo':D.por_dia<20||rojas?'ambar':'bien';
+  const estado={rojo:'Mes en rojo',ambar:'Mes apretado',bien:'Vas bien'}[tono];
+  const urg=D.alertas.filter(a=>a.nivel==='rojo').slice(0,3).map(a=>a.titulo.replace(/:.*/,'').replace(/\(.*\)/,'').trim());const bajada=urg.length?'Lo urgente: '+urg.join(', ').replace(/, ([^,]*)$/,' y $1'):'';
+  let h=`<div class="veredicto ${tono}"><div class="franja"></div><div>
+    <div class="kicker">Cómo estás hoy</div>
+    <h2>${estado}: ${fmt(D.por_dia)} por día hasta el sueldo</h2>
+    <p class="lead">Quedan ${fmt(cuenta)} en la cuenta para ${D.dias_sueldo} días, y el sueldo del ${fd(D.proximo_sueldo,{day:'numeric',month:'long'})} ya llega con ${fmt(tarj)} de tarjetas por pagar.${bajada?' '+esc(bajada)+'.':''}</p></div></div>
+  <div class="fichas">
+    <div class="ficha"><div class="eti">Cuenta Pichincha ${q('cuenta')}</div><div class="val ${cuenta<150?'mal':'bien'}">${fmt(cuenta)}</div><div class="pie">debe coincidir con la app del banco</div></div>
+    <div class="ficha"><div class="eti">Días para el sueldo ${q('dias')}</div><div class="val">${D.dias_sueldo}</div><div class="pie">próximo: ${fd(D.proximo_sueldo)}</div></div>
+    <div class="ficha"><div class="eti">Puedes gastar por día ${q('pordia')}</div><div class="val ${D.por_dia<10?'mal':D.por_dia<20?'ojo':'bien'}">${fmt(D.por_dia)}</div><div class="pie">cuenta ÷ días para el sueldo</div></div>
+    <div class="ficha"><div class="eti">Tarjetas del ciclo ${q('tarjetas')}</div><div class="val ojo">${fmt(tarj)}</div><div class="pie">Diners ${fmt(D.cajas['Diners'])} · Titanium ${fmt(D.cajas['Titanium'])} · se pagan con el próximo sueldo</div></div>
+  </div>
+  <h3>Alertas ${q('alertas')}</h3><div class="alertas">`;
+  const SELLO={rojo:'Actuar',ambar:'Vigilar',info:'Aviso'};
+  h+=D.alertas.length?D.alertas.map(a=>`<div class="alerta ${a.nivel}"><span class="sello">${SELLO[a.nivel]}</span><div><b>${esc(a.titulo)}</b><span>${esc(a.detalle)}</span></div></div>`).join(''):'<p>Sin alertas. Todo en orden.</p>';
+  h+='</div>';
+  if(D.recomendaciones.length)h+=`<h3>Qué hacer ${q('hacer')}</h3><div class="alertas">`+D.recomendaciones.map((r,i)=>`<div class="alerta hacer"><span class="sello">${i+1}</span><div><span style="color:var(--tinta)">${esc(r)}</span></div></div>`).join('')+'</div>';
+  if(D.programados.length)h+=`<h3>Cobros programados ${q('programados')}</h3><div class="tabla"><table><tr><th>Fecha</th><th>Concepto</th><th class="n">Monto</th></tr>`+D.programados.map(m=>`<tr><td>${fd(m.fecha)}</td><td>${esc(m.concepto.replace('(programado)',''))}</td><td class="n">${fmt(m.sale)}</td></tr>`).join('')+'</table></div>';
+  h+=`<h3>Últimos movimientos ${q('ultimos')}</h3><div class="tabla"><table><tr><th>Fecha</th><th>Concepto</th><th>Flujo</th><th class="n">Monto</th></tr>`+D.ultimos.map(m=>`<tr><td>${fd(m.fecha,{day:'numeric',month:'short'})}</td><td>${esc(m.concepto)}</td><td>${m.flujo?`<span class="chip" style="background:color-mix(in srgb,${COL[m.flujo]||'var(--linea)'} 18%,transparent)">${esc(m.flujo)}</span>`:'<span class="chip">sin flujo</span>'}</td><td class="n ${m.entra?'mas':''}">${m.entra?'+'+fmt(m.entra):fmt(-m.sale)}</td></tr>`).join('')+'</table></div>';
+  document.getElementById('hoy').innerHTML=h;
+
+  /* ---------- MES ---------- */
+  const P=D.mes.presupuesto, tot=Object.values(P).reduce((a,v)=>a+v.proyectado,0);
+  const pasados=Object.entries(P).filter(([k,v])=>k!=='Deuda'&&v.restante<0);
+  const restT=Object.values(P).reduce((a,v)=>a+v.restante,0);
+  let m=`<div class="veredicto ${pasados.length?'ambar':'bien'}"><div class="franja"></div><div>
+    <div class="kicker">Periodo «${esc(D.mes.titulo)}» · va el ${pct(D.avance_periodo)}</div>
+    <h2>${pasados.length?`Te pasaste en ${pasados.map(([k])=>k).join(' y ')}`:'Dentro del presupuesto'}</h2>
+    <p class="lead">Del presupuesto de ${fmt(tot)} quedan ${fmt(restT)}${P['Ahorro']&&P['Ahorro'].restante>0?`, de los cuales ${fmt(P['Ahorro'].restante)} son el ahorro del mes: si los gastas, este mes no ahorras`:''}.</p></div></div>
+  <div class="fichas">
+    <div class="ficha"><div class="eti">Ingresos del periodo ${q('ingreso')}</div><div class="val">${fmt(D.mes.ingreso)}</div><div class="pie">sueldo ${fmt(D.mes.sueldo)} + otros</div></div>
+    <div class="ficha"><div class="eti">Consumo real ${q('consumo')}</div><div class="val">${fmt(D.mes.consumo)}</div><div class="pie">sin pagos de tarjeta ni cuotas</div></div>
+    <div class="ficha"><div class="eti">Pagado a deudas ${q('deuda')}</div><div class="val">${fmt(D.mes.por_flujo['Deuda'])}</div><div class="pie">cuotas a personas</div></div>
+    <div class="ficha"><div class="eti">Ahorro real ${q('ahorro')}</div><div class="val ${(D.mes.por_flujo['Ahorro']||0)>0?'bien':'ojo'}">${fmt(D.mes.por_flujo['Ahorro'])}</div><div class="pie">${D.mes.sueldo?pct((D.mes.por_flujo['Ahorro']||0)/D.mes.sueldo)+' del sueldo':''}</div></div>
+  </div><h3>Presupuesto vs. gastado ${q('pres')}</h3><div class="pres">`;
+  for(const [k,v] of Object.entries(P)){
+    const u=v.proyectado?v.gastado/v.proyectado:0, base=Math.max(v.proyectado,v.gastado)||1;
+    const lect=v.restante<0?`te pasaste ${fmt(-v.restante)}`:u>D.avance_periodo+.15?`va rápido: quedan ${fmt(v.restante)}`:`quedan ${fmt(v.restante)}`;
+    m+=`<div class="renglon"><div class="nom">${k}<small>${tot?pct(v.proyectado/tot):''} del presupuesto</small></div>
+      <div class="barra"><i style="width:${Math.min(v.gastado,v.proyectado)/base*100}%;background:${COL[k]}"></i>${v.gastado>v.proyectado?`<span class="exceso" style="left:${v.proyectado/base*100}%;width:${(v.gastado-v.proyectado)/base*100}%"></span>`:''}<em style="left:${D.avance_periodo*v.proyectado/base*100}%"></em></div>
+      <div class="cif"><b>${fmt(v.gastado)} de ${fmt(v.proyectado)}</b>${lect}</div></div>`;
+  }
+  document.getElementById('mes').innerHTML=m+'</div>';
+
+  /* ---------- DEUDAS ---------- */
+  const T=D.titanium;let marcado=false;
+  let d=`<div class="veredicto ambar"><div class="franja"></div><div>
+    <div class="kicker">Tarjeta Titanium</div>
+    <h2>${T.pagos_restantes} pagos para dejarla en cero</h2>
+    <p class="lead">Si se cumple el plan, queda libre el ${fd(T.libera,{day:'numeric',month:'long',year:'numeric'})}. La regla que manda: no volver a usarla.</p></div></div>
+  <div class="fichas">
+    <div class="ficha"><div class="eti">Saldo Titanium ${q('saldo_tit')}</div><div class="val mal">${fmt(T.saldo)}</div><div class="pie">${esc(T.fuente)}</div></div>
+    <div class="ficha"><div class="eti">Pagos que faltan ${q('pagos')}</div><div class="val">${T.pagos_restantes}</div><div class="pie">libre el ${fd(T.libera)}</div></div>
+    <div class="ficha"><div class="eti">Tasa ${q('tasa')}</div><div class="val">16,77 %</div><div class="pie">efectiva anual · ≈ 1,30 % al mes</div></div>
+  </div><h3>Plan de pagos ${q('plan')}</h3><div class="tabla"><table><tr><th>Fecha</th><th class="n">Plan</th><th class="n">Interés est.</th><th class="n">Saldo est.</th><th class="n">Pagado</th><th>Nota</th></tr>`;
+  for(const p of T.plan){let cl='';if(p.pagado!=null)cl='hecho';else if(!marcado&&p.fecha>=D.hoy){cl='proximo';marcado=true;}
+    d+=`<tr class="${cl}"><td>${fd(p.fecha)}</td><td class="n">${fmt(p.pago)}</td><td class="n">${fmt(p.interes)}</td><td class="n">${fmt(p.saldo)}</td><td class="n">${p.pagado!=null?fmt(p.pagado):'—'}</td><td>${esc(p.nota)}</td></tr>`;}
+  d+='</table></div><p class="nota">Plan en revisión: falta ajustarlo a tu pago a mes vencido (el sueldo de cada mes ya trae comprometidas las tarjetas del ciclo anterior).</p>';
+  document.getElementById('deudas').innerHTML=d;
+
+  /* ---------- RUTA ---------- */
+  const R=D.ruta;let r=`<div class="veredicto"><div class="franja"></div><div><div class="kicker">De deber a invertir ${q('ruta')}</div>
+    <h2>Paso 1 de 4: salir de la Titanium</h2><p class="lead">Cada paso empieza cuando termina el anterior. El dinero que hoy va a la tarjeta es el mismo que después va al fondo y a invertir.</p></div></div><div class="escalera">`;
+  R.pasos.forEach((p,i)=>{r+=`<div class="peldano ${i===0?'actual':''}"><div class="n">${i+1}</div><div><b>${esc(p.nombre)}</b><span>${i===0?`hoy ${fmt(p.actual)} → $0 · meta ${fd(p.fecha,{month:'long',year:'numeric'})}`:`meta ${fmt(p.meta)}${i===3?' al mes':''} · desde ${fd(p.fecha,{month:'long',year:'numeric'})}`}</span></div></div>`;});
+  r+=`</div><h3>Simulador de inversión ${q('sim')}</h3><div class="ficha"><div class="sim">
+    <label>Aporte mensual (USD)<input id="ap" type="number" value="500" min="0" step="50"></label>
+    <label>Rendimiento anual supuesto (%)<input id="re" type="number" value="6" min="0" step="0.5"></label>
+    <label>Años<input id="an" type="number" value="10" min="1" step="1"></label></div>
+    <div class="val" id="simr" style="font-size:var(--t-h1);font-weight:700"></div><p class="lead" id="simd" style="font-size:var(--t-base)"></p></div>`;
+  document.getElementById('ruta').innerHTML=r;
+  const sim=()=>{const a=+ap.value,i=(+re.value)/100/12,n=(+an.value)*12;const v=i?a*((1+i)**n-1)/i:a*n;
+    simr.textContent=fmt(v);simd.textContent=`Aportas ${fmt(a*n)} en total. Retirando 4 % al año, daría ≈ ${fmt(v*.04/12)} al mes.`;};
+  ['ap','re','an'].forEach(x=>document.getElementById(x).oninput=sim);sim();
+
+  /* ---------- HISTORIAL ---------- */
+  const H=D.historial, mx=Math.max(1,...H.map(x=>Object.values(x.por_flujo).reduce((a,b)=>a+b,0)));
+  let hi=`<div class="veredicto"><div class="franja"></div><div><div class="kicker">Historial</div><h2>${H.length} ${H.length===1?'mes':'meses'} en el libro</h2><p class="lead">Cada mes va de sueldo a sueldo, como las pestañas de tu hoja.</p></div></div>
+  <h3>Salidas por flujo ${q('hist')}</h3><div class="grafico"><div class="leyenda">`+Object.entries(COL).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join('')+'</div><div class="cols">';
+  H.forEach(x=>{hi+='<div class="col">'+Object.entries(COL).map(([k,c])=>`<i style="height:${(x.por_flujo[k]||0)/mx*100}%;background:${c}" title="${esc(x.titulo)} · ${k}: ${fmt(x.por_flujo[k])}"></i>`).join('')+'</div>';});
+  hi+='</div><div class="etis">'+H.map(x=>`<span>${esc(x.titulo.slice(0,3))}</span>`).join('')+'</div></div>';
+  hi+=`<h3>Resumen por mes ${q('histt')}</h3><div class="tabla"><table><tr><th>Mes</th><th class="n">Ingresos</th><th class="n">Consumo real</th><th class="n">Cuotas</th><th class="n">Ahorro</th></tr>`+H.slice().reverse().map(x=>`<tr><td>${esc(x.titulo)}</td><td class="n">${fmt(x.ingreso)}</td><td class="n">${fmt(x.consumo)}</td><td class="n">${fmt(x.por_flujo['Deuda'])}</td><td class="n">${fmt(x.por_flujo['Ahorro'])}</td></tr>`).join('')+'</table></div>';
+  document.getElementById('historial').innerHTML=hi;
+}
+(async function(){
+  const PLANO=/*__DATOS__*/null, CIF={"v": 1, "it": 600000, "s": "2tjReTHNe1y4ygMz3FG/Mg==", "i": "wIvRAzVtnbpj7il8", "c": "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"};
+  if(PLANO)return iniciar(PLANO);
+  const candado=document.getElementById('candado');candado.hidden=false;
+  if(!CIF){candado.querySelector('form').innerHTML='<p>Sin datos todavía.</p>';return;}
+  const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  async function abrir(pw){
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(CIF.s),iterations:CIF.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    const gz=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(CIF.i)},key,b(CIF.c));
+    return JSON.parse(await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+  }
+  let g=null;try{g=localStorage.getItem('fn_clave')}catch(e){}
+  if(g){try{const D=await abrir(g);candado.hidden=true;return iniciar(D);}catch(e){try{localStorage.removeItem('fn_clave')}catch(_){}}}
+  const f=candado.querySelector('form'),inp=f.querySelector('input[type=password]'),err=f.querySelector('.error'),btn=f.querySelector('button');
+  inp.focus();
+  f.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';btn.disabled=true;btn.textContent='Abriendo…';
+    try{const D=await abrir(inp.value);if(f.querySelector('#recordar').checked){try{localStorage.setItem('fn_clave',inp.value)}catch(_){}}
+      candado.hidden=true;iniciar(D);}
+    catch(x){err.textContent='Contraseña incorrecta.';btn.disabled=false;btn.textContent='Abrir';inp.select();}});
+})();
+document.getElementById('olvidar').addEventListener('click',e=>{e.preventDefault();try{localStorage.removeItem('fn_clave')}catch(_){}location.reload();});
+</script>
+</body>
+</html>
